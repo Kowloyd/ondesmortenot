@@ -2,18 +2,31 @@
 
 JUCE se preuzima automatski. Ako ga već imate, dodajte `-DONDES_JUCE_PATH=/putanja/do/JUCE`.
 
-## macOS
+## macOS i Xcode
 
-Potrebni su Xcode (ili Command Line Tools) i CMake.
+Potrebni su Xcode i CMake (`brew install cmake` ili <https://cmake.org/download>).
 
-    cmake -B build -G Xcode
-    cmake --build build --config Release
+    git clone https://github.com/Kowloyd/ondesmortenot
+    cd ondesmortenot
+    ./open-in-xcode.command
 
-Rezultat je univerzalni paket (arm64 + x86_64), najstariji podržani sistem je macOS 10.15.
-Samo za jednu arhitekturu: `-DCMAKE_OSX_ARCHITECTURES=arm64`.
+Skripta preuzima JUCE, pravi `build-xcode/ONDES.xcodeproj` i otvara ga. Prvi put traje nekoliko minuta.
 
-- VST3 ide u `~/Library/Audio/Plug-Ins/VST3`
-- AU ide u `~/Library/Audio/Plug-Ins/Components`, provjera: `auval -v aumu Ondx Onda`
+| Šema u Xcode-u | Šta gradi |
+|---|---|
+| `ONDES_Standalone` | Samostalnu aplikaciju. Najbrži način za rad: Run, i odmah svirate |
+| `ONDES_AU` | Audio Unit za Logic i GarageBand |
+| `ONDES_VST3` | VST3 |
+| `ondes_core_tests` | Testove DSP jezgra |
+
+- Poslije svake izgradnje AU i VST3 se sami kopiraju u `~/Library/Audio/Plug-Ins`.
+- Za debagovanje unutar DAW-a: Product > Scheme > Edit Scheme > Run > Executable, pa izaberite DAW.
+- Za mjerenje opterećenja i za isporuku koristite Release: Edit Scheme > Run > Build Configuration.
+- Fajlove dodajte u `CMakeLists.txt`, pa ponovo pokrenite skriptu. Izmjene samog Xcode projekta se pri tome gube.
+- Provjera AU formata: `auval -v aumu Ondx Onda`. Ako Logic ne vidi novu verziju: `killall -9 AudioComponentRegistrar`.
+- Paket za isporuku: izgradite Release u `build`, pa `Installer/macos.sh 1.0.0`.
+
+Release je univerzalan (arm64 + x86_64), najstariji podržani sistem je macOS 10.15.
 
 ## Windows
 

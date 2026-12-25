@@ -17,6 +17,12 @@ set (CMAKE_CXX_EXTENSIONS OFF)
 set (CMAKE_POSITION_INDEPENDENT_CODE ON)
 set_property (GLOBAL PROPERTY USE_FOLDERS ON)
 
+if (CMAKE_GENERATOR STREQUAL "Xcode")
+    set (CMAKE_XCODE_GENERATE_SCHEME ON)
+    # Debug builds only for this Mac's processor; Release stays universal.
+    set (CMAKE_XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH[variant=Debug] "YES")
+endif()
+
 option (ONDES_BUILD_PLUGIN "Build the JUCE plug-in and standalone application" ON)
 option (ONDES_BUILD_TESTS  "Build the automated tests" ON)
 option (ONDES_INSTALL_PLUGIN "Copy the plug-in to the user's plug-in folder after building" OFF)
@@ -28,7 +34,12 @@ set (ONDES_MANUFACTURER_CODE "Onda" CACHE STRING "Four characters, at least one 
 # ---- DSP core: pure C++20, knows nothing about JUCE or the operating system ----------------------
 add_library (ondes_core STATIC
     Source/Core/Dsp.cpp Source/Core/Engine.cpp Source/Core/FactoryPresets.cpp
-    Source/Core/Params.cpp Source/Core/Synth.cpp Source/Core/Voice.cpp)
+    Source/Core/Params.cpp Source/Core/Synth.cpp Source/Core/Voice.cpp
+    # headers and tables, listed so that they appear in Xcode and Visual Studio
+    Source/Core/Dsp.h Source/Core/Effects.h Source/Core/Engine.h Source/Core/Expression.h
+    Source/Core/FactoryPresets.h Source/Core/FactoryPresets.inc Source/Core/FactoryTrims.h
+    Source/Core/Oscillators.h Source/Core/Params.def Source/Core/Params.h Source/Core/Resonator.h
+    Source/Core/Sequencers.h Source/Core/Synth.h Source/Core/Voice.h)
 target_include_directories (ondes_core PUBLIC Source/Core)
 target_compile_features (ondes_core PUBLIC cxx_std_20)
 if (MSVC)
@@ -87,7 +98,10 @@ juce_add_binary_data (ondes_assets NAMESPACE Assets SOURCES
 
 set (ondes_plugin_sources
     Source/Plugin/PluginProcessor.cpp Source/Plugin/PresetManager.cpp Source/Plugin/PluginEditor.cpp
-    Source/Plugin/LookAndFeel.cpp Source/Plugin/Widgets.cpp Source/Plugin/Panels.cpp)
+    Source/Plugin/LookAndFeel.cpp Source/Plugin/Widgets.cpp Source/Plugin/Panels.cpp
+    Source/Plugin/PluginProcessor.h Source/Plugin/PresetManager.h Source/Plugin/PluginEditor.h
+    Source/Plugin/LookAndFeel.h Source/Plugin/Widgets.h Source/Plugin/Panels.h)
+source_group (TREE "${CMAKE_CURRENT_SOURCE_DIR}/Source" PREFIX Source FILES ${ondes_plugin_sources})
 target_sources (ONDES PRIVATE ${ondes_plugin_sources})
 target_compile_definitions (ONDES PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)

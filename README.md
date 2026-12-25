@@ -7,21 +7,26 @@ Isti izvorni kod gradi VST3, AU i samostalnu aplikaciju za macOS (Apple Silicon 
 
 ## Preuzimanje i instaliranje
 
-Svaka izmjena koda automatski gradi, testira i pakuje plugin za Windows i Linux. macOS se trenutno ne gradi automatski; kod ga i dalje podržava (`Docs/BUILD.md`).
+Svaka izmjena koda automatski gradi, testira i pakuje plugin za Windows. Za macOS je tu izvorni kod koji se otvara u Xcode-u.
 
-1. Prijavite se na GitHub i otvorite karticu **Actions**, pa posljednji zeleni posao *Build ONDES*.
+1. Prijavite se na GitHub i otvorite karticu **Actions**, pa posljednji zeleni posao *Build ONDES for Windows*.
 2. Na dnu stranice, pod **Artifacts**, preuzmite paket za svoj sistem i raspakujte ga.
 
 | Sistem | Paket | Instalira |
 |---|---|---|
 | Windows x64 | `ONDES-1.0.0-Windows-x64-Setup.exe` | VST3 i samostalnu aplikaciju |
-| Linux x64 | `ONDES-1.0.0-Linux-x64.tar.gz` | VST3 folder kopirajte u `~/.vst3` |
 
 Paketi još nisu potpisani, pa sistem upozorava pri prvom pokretanju:
 
 - **Windows:** *More info*, pa *Run anyway*.
 
 Poslije instalacije u DAW-u pokrenite ponovno skeniranje pluginova.
+
+## macOS: razvoj u Xcode-u
+
+    ./open-in-xcode.command
+
+Skripta pravi Xcode projekat i otvara ga. Izaberite šemu `ONDES_Standalone` i pritisnite Run. Detalji: `Docs/BUILD.md`.
 
 ## Izgradnja na sopstvenom računaru
 
