@@ -1,0 +1,253 @@
+// ONDES - single source of truth for every parameter.
+// F(id, name, min, max, default, skewCentre(0 = linear), unit)
+// C(id, name, "choice|choice|...", defaultIndex)   B(id, name, default)   I(id, name, min, max, default)
+// The identifiers are persisted in host sessions and presets: never rename or reuse one.
+
+// ---- Global -------------------------------------------------------------------------------
+C(opMode,     "Operating Mode",        "Pure|Harmonic|Resonant|Hybrid", 0)
+F(balance,    "Synthesis Balance",     -1, 1, 0, 0, "")
+F(masterVol,  "Master Volume",         -60, 6, -6, 0, "dB")
+F(masterTune, "Master Tune",           -100, 100, 0, 0, "ct")
+C(voiceMode,  "Voice Mode",            "Poly|Mono|Unison", 0)
+C(stealMode,  "Voice Stealing",        "Oldest|Quietest|Keep Bass|Keep Top", 0)
+B(legato,     "Legato",                1)
+I(uniVoices,  "Unison Voices",         2, 8, 4)
+F(uniDetune,  "Unison Detune",         0, 100, 14, 25, "ct")
+F(uniSpread,  "Unison Spread",         0, 1, 0.6f, 0, "")
+
+// ---- Engine A: pure tone oscillator ----------------------------------------------------------
+B(aOn,        "A On",                  1)
+C(aWave,      "A Waveform",            "Sine|Triangle|Soft Saw|Soft Square|Pulse|Custom", 1)
+I(aOct,       "A Octave",              -3, 3, 0)
+F(aTune,      "A Tune",                -12, 12, 0, 0, "st")
+F(aFine,      "A Fine Tune",           -100, 100, 0, 0, "ct")
+F(aLevel,     "A Level",               0, 1, 0.8f, 0, "")
+F(aPhase,     "A Phase",               0, 1, 0, 0, "")
+F(aDetune,    "A Detune",              0, 50, 0, 12, "ct")
+F(aPan,       "A Stereo Position",     -1, 1, 0, 0, "")
+F(aPW,        "A Pulse Width",         0.05f, 0.95f, 0.5f, 0, "")
+F(aH1,        "A Harmonic 1",          0, 1, 1, 0, "")
+F(aH2,        "A Harmonic 2",          0, 1, 0.5f, 0, "")
+F(aH3,        "A Harmonic 3",          0, 1, 0.35f, 0, "")
+F(aH4,        "A Harmonic 4",          0, 1, 0.1f, 0, "")
+F(aH5,        "A Harmonic 5",          0, 1, 0.2f, 0, "")
+F(aH6,        "A Harmonic 6",          0, 1, 0, 0, "")
+F(aH7,        "A Harmonic 7",          0, 1, 0.08f, 0, "")
+F(aH8,        "A Harmonic 8",          0, 1, 0, 0, "")
+
+// ---- Engine B: harmonic oscillator ---------------------------------------------------------
+B(bOn,        "B On",                  1)
+F(bAmount,    "B Harmonic Amount",     0, 1, 0.5f, 0, "")
+F(bBalance,   "B Harmonic Balance",    -1, 1, 0, 0, "")
+F(bMorph,     "B Waveform Morph",      0, 1, 0.33f, 0, "")
+F(bFmAmt,     "B FM Amount",           0, 1, 0, 0, "")
+F(bFmRate,    "B FM Rate",             0.25f, 8, 1, 2, "x")
+F(bShape,     "B Spectral Shape",      -1, 1, 0, 0, "")
+F(bDetune,    "B Detune",              0, 1, 0, 0, "")
+F(bMove,      "B Harmonic Movement",   0, 1, 0.1f, 0, "")
+F(bLevel,     "B Level",               0, 1, 0.6f, 0, "")
+I(bOct,       "B Octave",              -3, 3, 0)
+F(bTune,      "B Tune",                -12, 12, 0, 0, "st")
+F(bPan,       "B Stereo Position",     -1, 1, 0, 0, "")
+
+// ---- Engine C: physical resonance ----------------------------------------------------------
+B(cOn,        "C On",                  1)
+C(cModel,     "C Model",               "Metal|Glass|Diffuseur", 2)
+F(cMaterial,  "C Material",            0, 1, 0.4f, 0, "")
+F(cReso,      "C Resonance",           0, 1, 0.5f, 0, "")
+F(cDamp,      "C Damping",             0, 1, 0.4f, 0, "")
+F(cDecay,     "C Decay",               0.05f, 20, 2.5f, 2.5f, "s")
+F(cSize,      "C Body Size",           0, 1, 0.5f, 0, "")
+F(cExcite,    "C Excitation",          0, 1, 0.6f, 0, "")
+F(cMix,       "C Mix",                 0, 1, 1, 0, "")
+F(cLevel,     "C Level",               0, 1, 0.6f, 0, "")
+I(cOct,       "C Octave",              -3, 3, 0)
+F(cTune,      "C Tune",                -12, 12, 0, 0, "st")
+F(cPan,       "C Stereo Position",     -1, 1, 0, 0, "")
+C(resRoute,   "Resonance Routing",     "Per Voice|Combined Bus|Both", 0)
+F(busNote,    "Bus Resonator Note",    24, 72, 36, 0, "")
+F(busMix,     "Bus Resonator Mix",     0, 1, 0.4f, 0, "")
+
+// ---- Filter --------------------------------------------------------------------------------
+C(fType,      "Filter Type",           "Low Pass|Band Pass|High Pass", 0)
+F(fCut,       "Filter Cutoff",         20, 20000, 9000, 1000, "Hz")
+F(fRes,       "Filter Resonance",      0, 1, 0.1f, 0, "")
+F(fEnv,       "Filter Envelope",       -1, 1, 0.15f, 0, "")
+F(fKey,       "Filter Key Tracking",   0, 1, 0.4f, 0, "")
+
+// ---- Envelopes -----------------------------------------------------------------------------
+F(aA,         "Amp Attack",            0.001f, 10, 0.03f, 0.4f, "s")
+F(aD,         "Amp Decay",             0.005f, 10, 0.4f, 0.6f, "s")
+F(aS,         "Amp Sustain",           0, 1, 0.85f, 0, "")
+F(aR,         "Amp Release",           0.005f, 15, 0.25f, 0.8f, "s")
+F(tA,         "Timbre Attack",         0.001f, 10, 0.05f, 0.4f, "s")
+F(tD,         "Timbre Decay",          0.005f, 10, 0.8f, 0.6f, "s")
+F(tS,         "Timbre Sustain",        0, 1, 0.5f, 0, "")
+F(tR,         "Timbre Release",        0.005f, 15, 0.4f, 0.8f, "s")
+
+// ---- Vibrato -------------------------------------------------------------------------------
+C(vType,      "Vibrato Model",         "Natural|Mechanical|Expressive", 0)
+F(vRate,      "Vibrato Rate",          0.1f, 12, 5.6f, 4, "Hz")
+F(vDepth,     "Vibrato Depth",         0, 200, 6, 30, "ct")
+F(vDelay,     "Vibrato Delay",         0, 4, 0.35f, 0.8f, "s")
+F(vAttack,    "Vibrato Attack",        0, 4, 0.6f, 0.8f, "s")
+F(vShape,     "Vibrato Shape",         0, 1, 0, 0, "")
+F(vRandom,    "Vibrato Randomness",    0, 1, 0.25f, 0, "")
+F(vDrift,     "Pitch Drift",           0, 30, 1.5f, 8, "ct")
+B(vGlobal,    "Global Vibrato",        0)
+
+// ---- Glide ---------------------------------------------------------------------------------
+B(gOn,        "Glide On",              0)
+F(gTime,      "Glide Time",            0.001f, 5, 0.12f, 0.3f, "s")
+F(gCurve,     "Glide Curve",           -1, 1, 0, 0, "")
+C(gMode,      "Glide Mode",            "Constant Time|Constant Rate", 0)
+B(gLegato,    "Legato Glide",          1)
+B(gPoly,      "Polyphonic Glide",      0)
+
+// ---- Ribbon --------------------------------------------------------------------------------
+F(rbPos,      "Ribbon Position",       -1, 1, 0, 0, "")
+B(rbTouch,    "Ribbon Touch",          0)
+C(rbUse,      "Ribbon Action",         "Bend|Play", 0)
+F(rbRange,    "Ribbon Range",          1, 48, 12, 0, "st")
+F(rbGlide,    "Ribbon Glide",          0, 2, 0.03f, 0.2f, "s")
+F(rbReturn,   "Ribbon Return",         0, 4, 0.15f, 0.4f, "s")
+B(rbHold,     "Ribbon Hold",           0)
+C(rbQuant,    "Ribbon Pitch",          "Free|Semitone|Scale", 0)
+C(rbScale,    "Ribbon Scale",          "Major|Minor|Harmonic Minor|Dorian|Pentatonic|Blues|Whole Tone|Octatonic", 0)
+C(rbRoot,     "Ribbon Root",           "C|C#|D|D#|E|F|F#|G|G#|A|A#|B", 0)
+I(rbBase,     "Ribbon Centre Note",    24, 96, 60)
+F(rbVibDepth, "Ribbon Vibrato Depth",  0, 200, 0, 30, "ct")
+F(rbVibRate,  "Ribbon Vibrato Rate",   0.1f, 12, 5.5f, 4, "Hz")
+F(rbVibShape, "Ribbon Vibrato Shape",  0, 1, 0, 0, "")
+
+// ---- Experimental engine -------------------------------------------------------------------
+B(xmOn,       "Harmonic Morph On",     0)
+F(xmAmt,      "Harmonic Morph Amount", 0, 1, 0.5f, 0, "")
+F(xmTarget,   "Morph Structure",       0, 1, 0.5f, 0, "")
+F(xmRate,     "Morph Rate",            0.01f, 4, 0.1f, 0.4f, "Hz")
+F(xmSweep,    "Morph Sweep",           0, 1, 0.3f, 0, "")
+B(xsOn,       "Spectral Movement On",  0)
+F(xsAmt,      "Spectral Movement Amount", 0, 1, 0.5f, 0, "")
+F(xsRate,     "Spectral Rate",         0.01f, 8, 0.25f, 0.8f, "Hz")
+F(xsWidth,    "Spectral Width",        0, 1, 0.4f, 0, "")
+F(xsPos,      "Spectral Centre",       0, 1, 0.4f, 0, "")
+B(xiOn,       "Instability On",        0)
+F(xiAmt,      "Instability Amount",    0, 1, 0.3f, 0, "")
+F(xiRate,     "Instability Rate",      0.1f, 20, 2, 3, "Hz")
+F(xiHarm,     "Harmonic Instability",  0, 1, 0.4f, 0, "")
+F(xiJump,     "Instability Jumps",     0, 1, 0, 0, "")
+B(xfOn,       "Resonance Feedback On", 0)
+F(xfAmt,      "Resonance Feedback Amount", 0, 1, 0.3f, 0, "")
+F(xfTone,     "Feedback Tone",         0, 1, 0.5f, 0, "")
+F(xfDrive,    "Feedback Drive",        0, 1, 0.3f, 0, "")
+
+// ---- LFOs ----------------------------------------------------------------------------------
+C(l1Shape,    "LFO 1 Shape",           "Sine|Triangle|Saw|Square|Steps|Smooth Random", 0)
+F(l1Rate,     "LFO 1 Rate",            0.01f, 30, 0.5f, 2, "Hz")
+C(l1Sync,     "LFO 1 Sync",            "Off|4 Bars|2 Bars|1/1|1/2|1/4|1/8|1/16|1/4T|1/8T|1/4D|1/8D", 0)
+B(l1Trig,     "LFO 1 Key Trigger",     1)
+F(l1Fade,     "LFO 1 Fade In",         0, 5, 0, 1, "s")
+C(l2Shape,    "LFO 2 Shape",           "Sine|Triangle|Saw|Square|Steps|Smooth Random", 5)
+F(l2Rate,     "LFO 2 Rate",            0.01f, 30, 0.2f, 2, "Hz")
+C(l2Sync,     "LFO 2 Sync",            "Off|4 Bars|2 Bars|1/1|1/2|1/4|1/8|1/16|1/4T|1/8T|1/4D|1/8D", 0)
+B(l2Trig,     "LFO 2 Key Trigger",     0)
+F(l2Fade,     "LFO 2 Fade In",         0, 5, 0, 1, "s")
+
+// ---- Modulation matrix: 8 routes -----------------------------------------------------------
+#define ONDES_SRC "None|LFO 1|LFO 2|Amp Env|Timbre Env|Velocity|Aftertouch|MPE Pressure|MPE Timbre|Ribbon|Mod Wheel|Random|Key Track|Expression|Seq Mod"
+#define ONDES_DST "None|Pitch|A Pitch|B Pitch|A Level|B Level|C Level|Harmonic Balance|Harmonic Morph|FM Amount|Filter Cutoff|Filter Resonance|Body Resonance|Body Material|Vibrato Depth|Vibrato Rate|Stereo Position|Spectral Movement|Experimental Amount|Amplitude"
+#define ONDES_ROUTE(n) \
+  C(m##n##Src, "Mod " #n " Source", ONDES_SRC, 0) \
+  C(m##n##Dst, "Mod " #n " Destination", ONDES_DST, 0) \
+  F(m##n##Amt, "Mod " #n " Amount", -1, 1, 0, 0, "") \
+  C(m##n##Pol, "Mod " #n " Polarity", "Native|Unipolar|Bipolar", 0)
+ONDES_ROUTE(1) ONDES_ROUTE(2) ONDES_ROUTE(3) ONDES_ROUTE(4)
+ONDES_ROUTE(5) ONDES_ROUTE(6) ONDES_ROUTE(7) ONDES_ROUTE(8)
+#undef ONDES_ROUTE
+#undef ONDES_SRC
+#undef ONDES_DST
+
+// ---- Clock, arpeggiator, sequencer ---------------------------------------------------------
+F(tempo,      "Internal Tempo",        40, 240, 100, 0, "bpm")
+B(arOn,       "Arp On",                0)
+C(arMode,     "Arp Mode",              "Up|Down|Up/Down|Random|As Played", 0)
+C(arRate,     "Arp Rate",              "1/1|1/2|1/4|1/8|1/16|1/32|1/4T|1/8T|1/16T|1/4D|1/8D", 3)
+I(arOct,      "Arp Octaves",           1, 4, 1)
+F(arGate,     "Arp Gate",              0.05f, 1, 0.6f, 0, "")
+F(arSwing,    "Arp Swing",             0, 1, 0, 0, "")
+B(arRetrig,   "Arp Retrigger",         1)
+B(arHold,     "Arp Hold",              0)
+B(arSync,     "Arp Host Sync",         1)
+B(sqOn,       "Seq On",                0)
+C(sqPlay,     "Seq Trigger",           "Keys|Free Run", 0)
+C(sqClock,    "Seq Clock",             "Host|Internal", 0)
+C(sqRate,     "Seq Rate",              "1/1|1/2|1/4|1/8|1/16|1/32|1/4T|1/8T|1/16T|1/4D|1/8D", 4)
+I(sqLen,      "Seq Length",            1, 16, 16)
+F(sqSwing,    "Seq Swing",             0, 1, 0, 0, "")
+C(sqDir,      "Seq Direction",         "Forward|Reverse|Ping-Pong|Random", 0)
+F(sqRand,     "Seq Randomization",     0, 1, 0, 0, "")
+I(sqRoot,     "Seq Root Note",         24, 84, 48)
+#define ONDES_STEP(n) \
+  B(s##n##On, "Step " #n " On", 1) \
+  I(s##n##Note, "Step " #n " Note", -24, 24, 0) \
+  F(s##n##Gate, "Step " #n " Gate", 0.05f, 1, 0.5f, 0, "") \
+  F(s##n##Vel, "Step " #n " Velocity", 0, 1, 0.8f, 0, "") \
+  F(s##n##Mod, "Step " #n " Modulation", 0, 1, 0, 0, "")
+ONDES_STEP(1) ONDES_STEP(2) ONDES_STEP(3) ONDES_STEP(4) ONDES_STEP(5) ONDES_STEP(6) ONDES_STEP(7) ONDES_STEP(8)
+ONDES_STEP(9) ONDES_STEP(10) ONDES_STEP(11) ONDES_STEP(12) ONDES_STEP(13) ONDES_STEP(14) ONDES_STEP(15) ONDES_STEP(16)
+#undef ONDES_STEP
+
+// ---- Effects -------------------------------------------------------------------------------
+B(fxOn,       "Effects On",            1)
+B(satOn,      "Saturation On",         0)
+F(satDrive,   "Saturation Drive",      0, 1, 0.25f, 0, "")
+F(satMix,     "Saturation Mix",        0, 1, 1, 0, "")
+B(choOn,      "Chorus On",             0)
+F(choRate,    "Chorus Rate",           0.05f, 5, 0.5f, 1, "Hz")
+F(choDepth,   "Chorus Depth",          0, 1, 0.4f, 0, "")
+F(choMix,     "Chorus Mix",            0, 1, 0.4f, 0, "")
+B(dlyOn,      "Delay On",              0)
+F(dlyTime,    "Delay Time",            0.01f, 2, 0.38f, 0.4f, "s")
+B(dlySync,    "Delay Sync",            0)
+C(dlyDiv,     "Delay Division",        "1/1|1/2|1/4|1/8|1/16|1/32|1/4T|1/8T|1/16T|1/4D|1/8D", 10)
+F(dlyFb,      "Delay Feedback",        0, 0.95f, 0.35f, 0, "")
+F(dlyMix,     "Delay Mix",             0, 1, 0.25f, 0, "")
+B(dlyPing,    "Delay Ping-Pong",       1)
+B(revOn,      "Reverb On",             1)
+C(revMode,    "Reverb Mode",           "Room|Hall|Infinite", 1)
+F(revSize,    "Reverb Size",           0, 1, 0.6f, 0, "")
+F(revDecay,   "Reverb Decay",          0.2f, 20, 2.8f, 3, "s")
+F(revDamp,    "Reverb Damping",        0, 1, 0.4f, 0, "")
+F(revWidth,   "Reverb Width",          0, 1, 1, 0, "")
+F(revMix,     "Reverb Mix",            0, 1, 0.22f, 0, "")
+B(revFreeze,  "Reverb Freeze",         0)
+B(widOn,      "Stereo Width On",       0)
+F(widAmt,     "Stereo Width",          0, 2, 1, 0, "")
+F(widPos,     "Stereo Position",       -1, 1, 0, 0, "")
+
+// ---- Expression & MIDI (controller set-up: kept when a preset is loaded) ---------------------
+C(midiMode,   "MIDI Mode",             "Standard MIDI|MPE", 0)
+I(mpeMembers, "MPE Member Channels",   1, 15, 15)
+I(mpeBend,    "MPE Note Bend Range",   1, 96, 48)
+I(mpeMaster,  "MPE Master Bend Range", 0, 48, 2)
+I(stdBend,    "Pitch Bend Range",      0, 24, 2)
+F(velCurve,   "Velocity Curve",        -1, 1, 0, 0, "")
+F(presCurve,  "Pressure Curve",        -1, 1, 0, 0, "")
+F(timbCurve,  "Timbre Curve",          -1, 1, 0, 0, "")
+F(ctlCurve,   "Wheel & Pedal Curve",   -1, 1, 0, 0, "")
+F(presSmooth, "Expression Smoothing",  1, 100, 8, 20, "ms")
+I(ccVib,      "Vibrato CC",            0, 119, 1)
+I(ccExpr,     "Expression CC",         0, 119, 11)
+I(ccTimb,     "Timbre CC",             0, 119, 74)
+I(ccSus,      "Sustain CC",            0, 119, 64)
+B(rbFromPB,   "Pitch Bend Drives Ribbon", 0)
+B(rbFromMW,   "Mod Wheel Drives Ribbon Vibrato", 0)
+
+// ---- Expression response (part of the sound) ------------------------------------------------
+F(velAmt,     "Velocity To Level",     0, 1, 0.5f, 0, "")
+F(velAtk,     "Velocity To Attack",    0, 1, 0.3f, 0, "")
+F(presAmt,    "Pressure To Level",     0, 1, 0.7f, 0, "")
+C(atTarget,   "Aftertouch Target",     "Timbre|Expression|Both", 0)
+C(timbTarget, "Timbre Target",         "Harmonic Morph|Filter|Resonance|All", 1)
+F(timbAmt,    "Timbre Amount",         -1, 1, 0.5f, 0, "")
+F(wheelVib,   "Wheel Vibrato Range",   0, 200, 45, 40, "ct")
