@@ -20,7 +20,11 @@ done
 
 # Fixed locations: without this the installer may "update" a copy found elsewhere on the disk.
 pkgbuild --analyze --root "$root" "$root.plist"
-for i in 0 1 2; do /usr/libexec/PlistBuddy -c "Set :$i:BundleIsRelocatable false" "$root.plist"; done
+for i in 0 1 2; do
+    /usr/libexec/PlistBuddy -c "Print :$i" "$root.plist" > /dev/null
+    /usr/libexec/PlistBuddy -c "Delete :$i:BundleIsRelocatable" "$root.plist" 2> /dev/null || true # only applications have it by default
+    /usr/libexec/PlistBuddy -c "Add :$i:BundleIsRelocatable bool false" "$root.plist"
+done
 sign=()
 if [[ -n "${INSTALLER_IDENTITY:-}" ]]; then sign=(--sign "$INSTALLER_IDENTITY"); fi
 pkgbuild --root "$root" --component-plist "$root.plist" --identifier com.ondesaudio.ondes.pkg --version "$version" \

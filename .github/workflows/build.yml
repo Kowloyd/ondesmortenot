@@ -44,7 +44,7 @@ jobs:
         if: runner.os == 'Windows'
         shell: bash
         run: |
-          curl -sSfL -o pluginval.zip ${PLUGINVAL}_Windows.zip && unzip -q pluginval.zip
+          curl -sSfL -o pluginval.zip ${PLUGINVAL}_Windows.zip && 7z x -y pluginval.zip > /dev/null
           ./pluginval.exe --strictness-level 10 --validate-in-process --validate build/ONDES_artefacts/Release/VST3/ONDES.vst3
       - name: Validate VST3 (Linux)
         if: runner.os == 'Linux'
